@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YOLOv5 Object Detector</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 36px;
+            text-shadow: 2px 2px #333;
+        }
+
+        p { font-size: 18px; }
+
+        #video-container {
+            margin-top: 20px;
+            display: inline-block;
+            border: 4px solid #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        img {
+            display: block;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #start-btn { background-color: #28a745; color: #fff; }
+        #start-btn:hover { background-color: #218838; }
+
+        #stop-btn { background-color: #dc3545; color: #fff; }
+        #stop-btn:hover { background-color: #c82333; }
+
+        #detection-on-btn { background-color: #17a2b8; color: #fff; }
+        #detection-on-btn:hover { background-color: #117a8b; }
+
+        #detection-off-btn { background-color: #ffc107; color: #000; }
+        #detection-off-btn:hover { background-color: #e0a800; }
+
+        #placeholder {
+            width: 640px;
+            height: 480px;
+            display: block;
+            background: url('https://via.placeholder.com/640x480/000000/FFFFFF?text=Camera+Stopped') no-repeat center center;
+            background-size: cover;
+            margin: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 YOLOv5 Object Detector</h1>
+    <p>Live detection from your webcam</p>
+
+    <div>
+        <button id="start-btn" onclick="startCamera()">Start Camera</button>
+        <button id="stop-btn" onclick="stopCamera()">Stop Camera</button>
+        <button id="detection-on-btn" onclick="detectionOn()">Detection On</button>
+        <button id="detection-off-btn" onclick="detectionOff()">Detection Off</button>
+    </div>
+
+    <div id="video-container">
+        <img id="video-feed" src="" width="640" height="480">
+        <div id="placeholder"></div>
+    </div>
+
+    <script>
+        const videoFeed = document.getElementById('video-feed');
+        const placeholder = document.getElementById('placeholder');
+
+        function startCamera() {
+            fetch('/start_camera', {method: 'POST'});
+            videoFeed.src = "/video";
+            videoFeed.style.display = "block";
+            placeholder.style.display = "none";
+        }
+
+        function stopCamera() {
+            fetch('/stop_camera', {method: 'POST'});
+            videoFeed.src = "";
+            videoFeed.style.display = "none";
+            placeholder.style.display = "block";
+        }
+
+        function detectionOn() {
+            fetch('/detection_on', {method: 'POST'});
+        }
+
+        function detectionOff() {
+            fetch('/detection_off', {method: 'POST'});
+        }
+
+        // On page load, show placeholder
+        window.onload = () => {
+            videoFeed.style.display = "none";
+            placeholder.style.display = "block";
+        }
+    </script>
+</body>
+</html>

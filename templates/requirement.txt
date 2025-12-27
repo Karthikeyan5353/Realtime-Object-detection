@@ -1,0 +1,11 @@
+flask
+opencv-python
+torch
+torchvision
+torchaudio
+ultralytics
+pandas
+matplotlib
+seaborn
+tqdm
+gitpython
